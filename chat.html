@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamil Voice Smart Hospital Chatbot</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f8f8;
+      color: #222;
+      text-align: center;
+    }
+    header {
+      background: hsl(177, 76%, 45%);
+      color: #fff;
+      padding: 15px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    #chat-box {
+      width: 60%;
+      margin: 30px auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      height: 400px;
+      overflow-y: auto;
+      text-align: left;
+    }
+    #speak-btn {
+      padding: 10px 20px;
+      background: #009688;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #speak-btn:hover {
+      background: #00796b;
+    }
+  </style>
+</head>
+<body>
+  <header>Tamil Voice Smart Hospital Chatbot</header>
+
+  <div id="chat-box">
+    <p><b>Bot:</b> வணக்கம்! நான் உங்கள் மருத்துவ உதவியாளர். பேச தொடங்க மைக் பொத்தானை அழுத்தவும் 🎤</p>
+  </div>
+
+  <button id="speak-btn">🎤 Speak</button>
+  <br><br>
+<button onclick="goToAppointment()" style="padding:10px 20px; background:#3f51b5; color:white; border:none; border-radius:8px; cursor:pointer;">
+📅 Appointment Booking
+</button>
+
+  <script>
+    const chatBox = document.getElementById("chat-box");
+    const speakBtn = document.getElementById("speak-btn");
+
+    // 🎯 Bot reply logic
+    function getBotReply(userText) {
+      userText = userText.toLowerCase();
+
+      if (userText.includes("doctor") || userText.includes("மருத்துவர்")) {
+        return "எங்கள் மருத்துவர்கள் காலை 9 மணி முதல் மாலை 6 மணி வரை கிடைப்பார்கள்.";
+      } else if (userText.includes("appointment") || userText.includes("முன்பதிவு")) {
+        return "நீங்கள் எந்த மருத்துவரை பார்க்க விரும்புகிறீர்கள் என்று சொல்லுங்கள், நான் பதிவு செய்ய உதவுகிறேன்.";
+      } else if (userText.includes("timing") || userText.includes("நேரம்")) {
+        return "மருத்துவமனை திறந்திருக்கும் நேரம்: காலை 8 மணி முதல் இரவு 8 மணி வரை.";
+      } else if (userText.includes("emergency") || userText.includes("அவசரம்")) {
+        return "அவசர மருத்துவ சேவை எண்: 108 அழைக்கவும் 🚑";
+      } else if (userText.includes("hi") || userText.includes("வணக்கம்")) {
+        return "வணக்கம்! இன்று உங்களுக்கு எப்படி உதவலாம்?";
+      } else if (userText.includes("thanks") || userText.includes("நன்றி")) {
+        return "உங்கள் நன்றி! நலமாக இருங்கள் 🌸";
+      } else {
+        return "மன்னிக்கவும், உங்கள் கேள்வி எனக்கு புரியவில்லை. தயவுசெய்து வேறுவிதமாக முயற்சிக்கவும்.";
+      }
+    }
+
+    // 🔊 Bot voice output
+    function speakText(text) {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ta-IN"; // Tamil voice
+      utter.rate = 1;
+      speechSynthesis.speak(utter);
+    }
+
+    // 🎤 Speech recognition setup
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-IN"; // English for better mic detection
+    recognition.continuous = false;
+
+    speakBtn.addEventListener("click", () => {
+      recognition.start();
+      speakBtn.innerText = "🎙️ Listening...";
+    });
+
+    recognition.onresult = (event) => {
+      const userText = event.results[0][0].transcript;
+      chatBox.innerHTML += "<p><b>You:</b> " + userText + "</p>";
+
+      const botReply = getBotReply(userText);
+      chatBox.innerHTML += "<p><b>Bot:</b> " + botReply + "</p>";
+
+      speakText(botReply);
+      speakBtn.innerText = "🎤 Speak";
+      chatBox.scrollTop = chatBox.scrollHeight;
+    };
+
+    recognition.onerror = (event) => {
+      chatBox.innerHTML += "<p style='color:red;'><b>Error:</b> " + event.error + "</p>";
+      speakBtn.innerText = "🎤 Speak";
+    };
+    function goToAppointment(){
+  window.location.href = "next.html";
+}
+    
+  </script>
+</body>
+</html>

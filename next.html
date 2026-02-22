@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamil Voice Chatbot - Appointment Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ecf8f8;
+      text-align: center;
+      padding: 20px;
+    }
+    header {
+      background: #009688;
+      color: white;
+      padding: 15px;
+      font-size: 22px;
+      font-weight: bold;
+      border-radius: 10px;
+    }
+    form {
+      background: white;
+      width: 60%;
+      margin: 30px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    input, select, button {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background: #009688;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #00796b;
+    }
+  </style>
+</head>
+<body>
+  <header>Hospital Appointment Booking 🏥</header>
+
+  <form id="appointmentForm">
+    <label>பெயர் (Name):</label><br>
+    <input type="text" id="name" placeholder="உங்கள் பெயரை உள்ளிடவும்" required><br>
+
+    <label>மொபைல் எண் (Mobile):</label><br>
+    <input type="tel" id="mobile" placeholder="உங்கள் மொபைல் எண்" required><br>
+
+    <label>மருத்துவர் (Doctor):</label><br>
+    <select id="doctor">
+      <option value="Dr. Kumar">Dr. Kumar - Heart Specialist</option>
+      <option value="Dr.Ravi">Dr.Ravi - Heart Specialist</option>
+      <option value="Dr. Priya">Dr. Priya - Eye Specialist</option>
+      <option value="Dr.Gomathi">Dr.Gomathi - Eye Specialist</option>
+      <option value="Dr. ram">Dr. ram - Orthopedic</option>
+      <option value="Dr.Ajay">Dr.Ajay - Orthopedic</option>
+      <option value="Dr. Divya">Dr. Divya - General Physician</option>
+      <option value="Dr.nivetha">Dr.nivetha - General Physician</option>
+      <option value="Dr.Kiruthika">Dr.Kiruthika - Dentist</option>
+      <option value="Dr.RamGiri">Dr.RamGiri- dentist</option>
+      <option value="Dr.Srinika">Dr.Srinika - Nurologist</option>
+      <option value="Dr.Keshwin">Dr.Keshwin - Nurologist</option>
+    </select><br>
+
+    <label>தேதி (Date):</label><br>
+    <input type="date" id="date" required><br>
+
+    <button type="submit">Book Appointment</button>
+  </form>
+
+  <p id="response"></p>
+
+  <script>
+    document.getElementById("appointmentForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let name = document.getElementById("name").value;
+      let doctor = document.getElementById("doctor").value;
+      let date = document.getElementById("date").value;
+
+      let message = `வணக்கம் ${name}, உங்கள் ${doctor} உடன் சந்திப்பு ${date} அன்று பதிவு செய்யப்பட்டது. நன்றி!`;
+      document.getElementById("response").innerText = message;
+
+      // Tamil voice speak
+      let utter = new SpeechSynthesisUtterance(message);
+      utter.lang = "ta-IN";
+      speechSynthesis.speak(utter);
+    });
+  </script>
+</body>
+</html>
